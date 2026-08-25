@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "mss.vitals",
+  "name": "Vitals",
+  "version": "1.0.0",
+  "author": "mss",
+  "license": "MIT",
+  "description": "System vitals in the Omarchy bar: CPU, memory, temperatures, disk, and network at a glance, with a detailed dashboard popup.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "Vitals",
+    "description": "Live CPU/memory/temperature/disk/network summary. Click for per-core graphs, memory breakdown, sensors, and top processes. Right-click opens btop.",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "barMode": "vital",
+      "refreshIntervalSec": 3,
+      "showCpu": true,
+      "showMemory": true,
+      "showTemp": true,
+      "showDisk": false,
+      "showNet": true,
+      "showBattery": true
+    },
+    "schema": [
+      {
+        "key": "barMode",
+        "type": "enum",
+        "label": "Bar display",
+        "options": [
+          "vital",
+          "full"
+        ],
+        "defaultValue": "vital",
+        "description": "vital: a single pulse glyph that beats with CPU load and takes the warning/critical color of the worst metric. full: every enabled metric side by side."
+      },
+      {
+        "key": "refreshIntervalSec",
+        "type": "integer",
+        "label": "Refresh interval (seconds)",
+        "min": 1,
+        "max": 60,
+        "step": 1,
+        "defaultValue": 3
+      },
+      {
+        "key": "showCpu",
+        "type": "boolean",
+        "label": "Show CPU usage in bar",
+        "defaultValue": true
+      },
+      {
+        "key": "showMemory",
+        "type": "boolean",
+        "label": "Show memory usage in bar",
+        "defaultValue": true
+      },
+      {
+        "key": "showTemp",
+        "type": "boolean",
+        "label": "Show temperature in bar",
+        "defaultValue": true
+      },
+      {
+        "key": "showDisk",
+        "type": "boolean",
+        "label": "Show disk usage in bar",
+        "defaultValue": false
+      },
+      {
+        "key": "showNet",
+        "type": "boolean",
+        "label": "Show network speeds in bar",
+        "defaultValue": true
+      },
+      {
+        "key": "showBattery",
+        "type": "boolean",
+        "label": "Show battery in bar (when present)",
+        "defaultValue": true
+      }
+    ]
+  }
+}
